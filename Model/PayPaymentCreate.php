@@ -3,6 +3,7 @@
 namespace Paynl\Payment\Model;
 
 use Magento\ConfigurableProduct\Model\Product\Type\Configurable;
+use Magento\Framework\UrlInterface;
 use Magento\InventoryInStorePickupShippingApi\Model\Carrier\InStorePickup;
 use Magento\Sales\Model\Order;
 use Paynl\Payment\Helper\PayHelper;
@@ -555,7 +556,8 @@ class PayPaymentCreate
         $collectionProducts = new Products();
         $arrWeeeTax = [];
 
-        foreach ($this->order->getAllVisibleItems() as $item) {
+        foreach ($this->order->getAllVisibleItems() as $item)
+        {
             $arrItem = $item->toArray();
 
             if ($arrItem['price_incl_tax'] != null) {
@@ -594,7 +596,24 @@ class PayPaymentCreate
                 }
 
                 $trimmedProductId = mb_substr((string)$productIdFinal, 0, 25);
-                $collectionProducts->addProduct(new PayProduct($trimmedProductId, $productName, $price, null, PayProduct::TYPE_ARTICLE, $qtyOrdered, null, $rate));
+                $payProduct = new PayProduct($trimmedProductId, $productName, $price, null, PayProduct::TYPE_ARTICLE, $qtyOrdered, null, $rate);
+
+                $product = $item->getProduct();
+                if ($product) {
+                    $product = clone $product;
+                    $product->setStoreId($this->order->getStoreId());
+                    $product->unsetData('request_path');
+                    $product->unsetData('url_data_object');
+                    $payProduct->setProductUrl($product->getUrlInStore(['_nosid' => true, '_ignore_category' => true]));
+
+                    $image = $product->getImage();
+                    if ($image && $image !== 'no_selection') {
+                        $imageUrl = $this->order->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA);
+                        $payProduct->setImageUrl($imageUrl . 'catalog/product/' . ltrim($image, '/'));
+                    }
+                }
+
+                $collectionProducts->addProduct($payProduct);
 
                 if (!empty($arrItem['weee_tax_applied'])) {
                     $weeeArr = json_decode($arrItem['weee_tax_applied']);
