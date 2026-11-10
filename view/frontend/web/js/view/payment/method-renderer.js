@@ -30,6 +30,7 @@ define(
             {type: 'paynl_payment_biercheque', component: defaultComponent},
             {type: 'paynl_payment_biller', component: defaultComponent},
             {type: 'paynl_payment_billink', component: defaultComponent},
+            {type: 'paynl_payment_billinkfactoring', component: defaultComponent},
             {type: 'paynl_payment_bioscoopbon', component: defaultComponent},
             {type: 'paynl_payment_bizum', component: defaultComponent},
             {type: 'paynl_payment_blik', component: defaultComponent},
