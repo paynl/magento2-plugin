@@ -31,6 +31,7 @@
     <include path="Paynl_Payment::paymentmethods/cadeaubonnen.xml" />
     <include path="Paynl_Payment::paymentmethods/capayable_gespreid.xml" />
     <include path="Paynl_Payment::paymentmethods/cartebleue.xml" />
+    <include path="Paynl_Payment::paymentmethods/cashbackxl.xml" />
     <include path="Paynl_Payment::paymentmethods/cashly.xml" />
     <include path="Paynl_Payment::paymentmethods/creditclick.xml" />
     <include path="Paynl_Payment::paymentmethods/cult.xml" />
@@ -93,6 +94,7 @@
     <include path="Paynl_Payment::paymentmethods/prontowonen.xml" />
     <include path="Paynl_Payment::paymentmethods/rotterdamcitycard.xml" />
     <include path="Paynl_Payment::paymentmethods/rvrpas.xml" />
+    <include path="Paynl_Payment::paymentmethods/saseurobonus.xml" />
     <include path="Paynl_Payment::paymentmethods/satispay.xml" />
     <include path="Paynl_Payment::paymentmethods/saunaenwellnesscadeaukaart.xml" />
     <include path="Paynl_Payment::paymentmethods/scholierenpas.xml" />

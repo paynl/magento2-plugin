@@ -84,6 +84,9 @@
         <method name="paynl_payment_cartebleue">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
+        <method name="paynl_payment_casbackxl">
+            <allow_multiple_address>0</allow_multiple_address>
+        </method>
         <method name="paynl_payment_cashly">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
@@ -265,6 +268,9 @@
             <allow_multiple_address>0</allow_multiple_address>
         </method>
         <method name="paynl_payment_rvrpas">
+            <allow_multiple_address>0</allow_multiple_address>
+        </method>
+        <method name="paynl_payment_saseurobonus">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
         <method name="paynl_payment_satispay">
