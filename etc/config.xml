@@ -392,6 +392,18 @@ To finish your order, click the link below
                 <group>paynl_payment</group>
                 <send_new_order_email>after_payment</send_new_order_email>
             </paynl_payment_cartebleue>
+            <paynl_payment_cashbackxl>
+                <active>0</active>
+                <title>Cashback XL</title>
+                <payment_option_id>5490</payment_option_id>
+                <order_status>pending_payment</order_status>
+                <order_status_authorized>processing</order_status_authorized>
+                <order_status_processing>processing</order_status_processing>
+                <payment_action>order</payment_action>
+                <model>Paynl\Payment\Model\Paymentmethod\Cashbackxl</model>
+                <group>paynl_payment</group>
+                <send_new_order_email>after_payment</send_new_order_email>
+            </paynl_payment_cashbackxl>
             <paynl_payment_cashly>
                 <active>0</active>
                 <title>Cashly</title>
@@ -1176,6 +1188,18 @@ To finish your order, click the link below
                 <group>paynl_payment</group>
                 <send_new_order_email>after_payment</send_new_order_email>
             </paynl_payment_rvrpas>
+            <paynl_payment_saseurobonus>
+                <active>0</active>
+                <title>SAS Eurobonus</title>
+                <payment_option_id>5481</payment_option_id>
+                <order_status>pending_payment</order_status>
+                <order_status_authorized>processing</order_status_authorized>
+                <order_status_processing>processing</order_status_processing>
+                <payment_action>order</payment_action>
+                <model>Paynl\Payment\Model\Paymentmethod\Saseurobonus</model>
+                <group>paynl_payment</group>
+                <send_new_order_email>after_payment</send_new_order_email>
+            </paynl_payment_saseurobonus>
             <paynl_payment_satispay>
                 <active>0</active>
                 <title>Satispay</title>
