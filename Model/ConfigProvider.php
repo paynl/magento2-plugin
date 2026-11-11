@@ -31,6 +31,7 @@ class ConfigProvider implements ConfigProviderInterface
         'paynl_payment_biercheque',
         'paynl_payment_biller',
         'paynl_payment_billink',
+        'paynl_payment_billinkfactoring',
         'paynl_payment_bizum',
         'paynl_payment_bioscoopbon',
         'paynl_payment_blik',
