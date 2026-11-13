@@ -8,7 +8,7 @@
     "magento/module-sales": "^103.0.0",
     "magento/module-payment": "^100.3.0",
     "magento/module-quote": "^101.1.0",
-    "paynl/php-sdk": "^2.0.1"
+    "paynl/php-sdk": "^2.1.0"
   },
   "authors": [
     { "name": "Kevin Verschoor" },
