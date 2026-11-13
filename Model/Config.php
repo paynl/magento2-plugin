@@ -88,6 +88,7 @@ class Config
         "paynl_payment_bizum" => "378",
         "paynl_payment_bioscoopbon" => "87",
         "paynl_payment_blik" => "234",
+        "paynl_payment_blikslovakia" => "234",
         "paynl_payment_bloemencadeaukaart" => "192",
         "paynl_payment_boekenbon" => "219",
         "paynl_payment_boekencadeau" => "423",

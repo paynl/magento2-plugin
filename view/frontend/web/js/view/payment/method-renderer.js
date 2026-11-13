@@ -34,6 +34,7 @@ define(
             {type: 'paynl_payment_bioscoopbon', component: defaultComponent},
             {type: 'paynl_payment_bizum', component: defaultComponent},
             {type: 'paynl_payment_blik', component: defaultComponent},
+            {type: 'paynl_payment_blikslovakia', component: defaultComponent},
             {type: 'paynl_payment_bloemencadeaukaart', component: defaultComponent},
             {type: 'paynl_payment_boekenbon', component: defaultComponent},
             {type: 'paynl_payment_boekencadeau', component: defaultComponent},
