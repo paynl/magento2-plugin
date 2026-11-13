@@ -126,6 +126,7 @@ class Exchange extends PayAction implements CsrfAwareActionInterface
     {
         $exchange = new PayExchange($this->getRequest()->getParams());
         $exchange->setGmsReferenceKey('extra3');
+        $fastCheckoutCreationFailed = false;
 
         try {
             $payOrderId = $exchange->getPayOrderId();
@@ -166,7 +167,13 @@ class Exchange extends PayAction implements CsrfAwareActionInterface
             {
                 # Create order on fastcheckout
                 if ($exchange->isFastCheckout() && $exchange->eventPaid() && empty($order)) {
-                    $order = $this->createFastCheckoutOrder->create($exchange->getPayLoad());
+                    $payload = $exchange->getPayLoad();
+                    try {
+                        $order = $this->createFastCheckoutOrder->create($payload);
+                    } catch (Throwable $exception) {
+                        $fastCheckoutCreationFailed = true;
+                        throw $exception;
+                    }
                 }
 
                 # If exchange is triggered by internal capturing, ignore processing to avoid deadlock and finish capture event.
@@ -196,10 +203,12 @@ class Exchange extends PayAction implements CsrfAwareActionInterface
             }
 
         } catch (Throwable $exception) {
-            $eResponse = new ExchangeResponse(
-                $exception->getCode() !== PayExchange::ERROR_ACTION_FAULT,
-                'Exception message: ' . $exception->getMessage()
-            );
+            $retryExchange = $fastCheckoutCreationFailed || in_array($exception->getCode(), [
+                PayExchange::ERROR_ACTION_FAULT,
+                PayExchange::ERROR_API_RETRIEVAL,
+            ], true);
+
+            $eResponse = new ExchangeResponse(!$retryExchange, 'Exception message: ' . $exception->getMessage());
         }
 
         try {
