@@ -94,6 +94,20 @@ class Finish extends PayAction
     }
 
     /**
+     * Only restore a quote that belonged to this checkout before the payment return.
+     *
+     * @param Order $order
+     * @return bool
+     */
+    private function canRestoreCart(Order $order): bool
+    {
+        $quoteId = $this->checkoutSession->getLastQuoteId();
+        return !empty($quoteId)
+            && (string)$quoteId === (string)$order->getQuoteId()
+            && (string)$quoteId !== (string)$this->checkoutSession->getPaynlRecoveredQuoteId();
+    }
+
+    /**
      * Check if session is active.
      * @param Order $order
      * @param string $orderId
@@ -108,6 +122,10 @@ class Finish extends PayAction
             $transactionId = (isset($additionalInformation['transactionId'])) ? $additionalInformation['transactionId'] : null;
 
             if ($orderId == $transactionId || !empty($emptyOrder)) {
+                // A quote linked only for the success page must not be restored on cancellation.
+                if ((string)$session->getLastQuoteId() !== (string)$order->getQuoteId()) {
+                    $session->setPaynlRecoveredQuoteId($order->getQuoteId());
+                }
                 $this->checkoutSession->setLastQuoteId($order->getQuoteId())
                     ->setLastSuccessQuoteId($order->getQuoteId())
                     ->setLastOrderId($order->getId())
@@ -279,9 +297,14 @@ class Finish extends PayAction
                 $cancelMessage = $bDenied ? __('Payment denied') : __('Payment cancelled');
                 $this->messageManager->addNoticeMessage($cancelMessage);
 
-                $this->config->maintainQuoteOnCancel() ? $this->reactivateCart($order) : $this->initiateNewQuote($order);
+                $canRestoreCart = $this->canRestoreCart($order);
+                if ($canRestoreCart) {
+                    $this->config->maintainQuoteOnCancel()
+                        ? $this->reactivateCart($order)
+                        : $this->initiateNewQuote($order);
+                }
 
-                if ($multiShipFinish) {
+                if ($multiShipFinish && $canRestoreCart) {
                     $session = $this->checkoutSession;
                     $sessionId = $session->getLastQuoteId();
                     $quote = $this->quoteFactory->create()->loadByIdWithoutStore($sessionId);
