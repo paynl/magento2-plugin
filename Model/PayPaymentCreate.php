@@ -136,7 +136,7 @@ class PayPaymentCreate
         if ($this->methodInstance->getPaymentOptionId() == 1927) {
             $this->request->setTerminal($this->additionalData['payment_option'] ?? '');
         }
-        if ($this->methodInstance->getPaymentOptionId() == 5358) {            
+        if ($this->methodInstance->getPaymentOptionId() == 5358) {
             $this->request->setPaymentInputData(['issuerId' => $this->additionalData['payment_option'] ?? '']);
         }
 
@@ -179,10 +179,13 @@ class PayPaymentCreate
         $invoiceAddress = $this->getInvoiceAddress();
         $productData = $this->getProductData();
 
+        // Strip dots from custom order numbers because the Pay API rejects them in references.
+        $reference = preg_replace('/[^A-Za-z0-9-]/', '', (string) $this->orderId);
+
         $this->request->setAmount($this->paymentData['amount'])
             ->setReturnurl($this->paymentData['returnURL'])
             ->setPaymentMethodId($this->paymentMethodId)
-            ->setReference($this->orderId)
+            ->setReference($reference ?: (string) $this->order->getEntityId())
             ->setExchangeUrl($this->paymentData['exchangeURL'])
             ->setCurrency($this->paymentData['currency'])
             ->setDescription($this->getDescription());
