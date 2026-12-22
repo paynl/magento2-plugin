@@ -98,6 +98,10 @@ class Redirect extends PayAction
      */
     private function getOrder($mqId)
     {
+        if (!is_scalar($mqId) || (string)$mqId === '') {
+            throw new \Exception('Invalid quote reference');
+        }
+
         try {
             $quoteId = $this->maskedQuoteIdToQuoteId->execute($mqId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
@@ -151,8 +155,11 @@ class Redirect extends PayAction
 
                     $order = $this->checkoutSession->getLastRealOrder();
 
-                    if (empty($order)) {
-                        throw new Exception('Could not retrieve order by mqId, and no order found in session. Exception: ' . $e->getMessage());
+                    if (empty($order) || !$order->getEntityId()) {
+                        $this->payHelper->logDebug(__METHOD__ . ': Could not retrieve order by mqId, and no order found in session. Exception: ' . $e->getMessage());
+                        $this->messageManager->addErrorMessage(__('No order found in session, please try again'));
+                        $this->_redirect('checkout/cart');
+                        return;
                     }
                 }
 
@@ -161,8 +168,11 @@ class Redirect extends PayAction
                 $order = $this->checkoutSession->getLastRealOrder();
             }
 
-            if (empty($order)) {
-                throw new Exception('No order found in session, please try again');
+            if (empty($order) || !$order->getEntityId()) {
+                $this->payHelper->logDebug(__METHOD__ . ': No order found in session, redirecting to cart');
+                $this->messageManager->addErrorMessage(__('No order found in session, please try again'));
+                $this->_redirect('checkout/cart');
+                return;
             }
 
             $payment = $order->getPayment();
